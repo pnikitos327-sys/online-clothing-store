@@ -22,23 +22,27 @@
         <h3>{{ product.name }}</h3>
         <h3>{{ product.brand }}</h3>
         <div>
-        {% for size in product.sizes.all %}ы
+        {% for size in product.sizes.all %}
         <span>{{ size.name }}</span>
         {% endfor %}
-        </div>
+    </div>
+        
+
         
         <a href="{% url 'add_to_cart' product.slug %}">
     Добавить в корзину
 </a>
 
         <h6 style="margin-top: 10px;">{{ product.price }}</h6>
-        <div class="desc-toggle" onclick="toggleDescription()">
+    <div class="desc-toggle" onclick="toggleDescription()">
         Описание товара <i class="bi bi-plus"></i>
     </div>
 
     <div class="description-block" id="description">
         <p>{{ product.description }}</p>
 
+</div>
+</div>
 </div>
 
 {{ message }}

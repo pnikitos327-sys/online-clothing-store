@@ -13,5 +13,35 @@ def add_to_cart_view(request, slug):
 def views_cart(request):
     cart = get_cart(request)
     products = CartItem.objects.filter(cart=cart)
-    return render(request, 'cart.html', {'products': products})
-    
+
+    total = sum(
+        item.product.price * item.quantity
+        for item in products
+    )
+
+    print("TOTAL:", total)
+    print("PRODUCTS:", products.count())
+
+    return render(request, 'cart.html', {
+        'products': products,
+        'total': total,
+    })
+
+
+def remove_from_cart_view(request, item_id):
+
+    cart = get_cart(request)
+
+    item = get_object_or_404(
+
+        CartItem,
+
+        id=item_id,
+
+        cart=cart
+
+    )
+
+    item.delete()
+
+    return redirect('views_cart')

@@ -16,10 +16,20 @@
             <p>{{ product.product.name }}</p>
             <p>{{ product.product.price }}</p>
             <p>{{ product.quantity }}</p>
+
+            <form action="{% url 'remove_from_cart' product.id %}" method="POST">
+    {% csrf_token %}
+    <button type="submit">Удалить</button>
+</form>
             </div>
+            
 
         </div>
     {% endfor %}
+</div>
+
+<div class="cart_total">
+    <h3 style="font-size: 20;">Итого: {{ total }} ₽</h3>
 </div>
 
 
