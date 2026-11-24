@@ -19,7 +19,7 @@
 
             <form action="{% url 'remove_from_cart' product.id %}" method="POST">
     {% csrf_token %}
-    <button type="submit">Удалить</button>
+    <button class="trash"><i style="font-size: 20px;" class="bi bi-trash"></i></button>
 </form>
             </div>
             

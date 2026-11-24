@@ -129,7 +129,11 @@ h1, h2, h3, p {
 .cart_total {
     margin-left: 60%;
     
-    
+}
+.trash {
+    text-decoration: none;
+    border: none;
+    background: transparent;
 
 
 }
