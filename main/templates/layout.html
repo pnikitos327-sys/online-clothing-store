@@ -20,12 +20,32 @@
 
 
     <header class="header">
-        <button class="button-menu" onclick="toggleMenu()">
-            <i class="bi bi-justify"></i>
-        </button>
-        <p>bestfree</p>
-        <a style="margin-left: 96%; font-size: 120%; text-decoration: none; color: black;" href="{% url 'views_cart' %}"><i class="bi bi-bag"></i></a>
+            <button class="button-menu" onclick="toggleMenu()">
+                <i class="bi bi-justify"></i>
+            </button>
+                <p>bestfree</p>
+        <div class="button_lyna">
+
+
+            <button style="font-size: 20px; margin-right: 10px;" class="button_lyna" onclick="toggleSearch()">
+                <i style="border: none; background: none;" class="bi bi-search"></i>
+            </button>
+                <a style="font-size: 20px; text-decoration: none; color: black;" href="{% url 'views_cart' %}"><i class="bi bi-bag"></i></a>
+        </div>
     </header>
+
+
+    <div id="searchBox" class="search-box">
+
+        <form>
+        <input type="text" placeholder="Поиск товаров..." name="q">
+        <button type="submit">
+            <i class="bi bi-search"></i>
+        </button>
+        </form>
+
+    </div>
+
 
     <div class="sidebar" id="sidebar">
         {% for category in categories %}

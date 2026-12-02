@@ -14,3 +14,8 @@ document.addEventListener('click', function(event) {
         sidebar.classList.remove('open');
     }
 });
+
+function toggleSearch() {
+    let searchBox = document.getElementById('searchBox');
+    searchBox.classList.toggle('active');
+}
